@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: jula-generator
+  main:
+    web-application-type: none
+    banner-mode: "off"
+
+jula:
+  maven:
+    executable: ${JULA_MAVEN_EXECUTABLE:mvn}
+    timeout: ${JULA_MAVEN_TIMEOUT:10m}
+  llm:
+    provider: ${JULA_LLM_PROVIDER:watsonx}
+    base-url: ${WATSONX_BASE_URL:${WATSONX_URL:https://us-south.ml.cloud.ibm.com}}
+    api-key: ${WATSONX_API_KEY:}
+    project-id: ${WATSONX_PROJECT_ID:}
+    model-id: ${WATSONX_MODEL_ID:mistralai/mistral-medium-2505}
+    max-output-tokens: ${WATSONX_MAX_TOKENS:8000}
+    temperature: ${WATSONX_TEMPERATURE:0.1}
+    timeout: ${WATSONX_HTTP_TIMEOUT:5m}
+    max-retries: ${WATSONX_MAX_RETRIES:3}
+    stub-response-file: ${JULA_STUB_RESPONSE_FILE:}
+  generation:
+    default-coverage-target: 50.0
+    max-candidates-per-method: 20
+    max-repairs: 2
+    helper-depth: 3
+    max-related-types: 30
+    max-context-characters: 60000
+    jacoco-version: 0.8.13
+    keep-failed-candidates: true
+
+logging:
+  level:
+    root: INFO
+    com.jula.generator: INFO
